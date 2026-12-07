@@ -101,7 +101,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,45,107,.96);backdrop-
 @media (max-width:960px){.hero::after{width:60%;height:26%}.hero::before{width:100%;height:40%}}
 .flow{stroke-dasharray:10 14;animation:flow 1.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-48}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* servicios */
 .enee{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 24px;align-items:center;padding:clamp(22px,3vw,32px);border-radius:var(--r);border:1.5px solid var(--blue);background:linear-gradient(90deg,var(--tint),#fff 70%)}
@@ -230,7 +230,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,45,107,.96);backdrop-
 @keyframes scr{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
 .scene .shine{animation:shine 3.2s ease-in-out infinite}
 @keyframes shine{0%{transform:skewX(-20deg) translateX(0)}70%,100%{transform:skewX(-20deg) translateX(560px)}}
-@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .pulses{display:none}}
 
 /* animaciones */
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -247,7 +246,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,45,107,.96);backdrop-
 .card,.mi,.way{transition:transform .25s,box-shadow .25s,border-color .25s}
 .card:hover,.ctrl .mi:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(11,45,107,.45);border-color:var(--sky)}
 header.sc{box-shadow:0 8px 24px -16px rgba(11,45,107,.45)}
-@media (prefers-reduced-motion:reduce){.hero .in>*,.scene{animation:none}.anim .rv{opacity:1;transform:none;transition:none}.anim .circuit::before,.anim .gantt .track i,.anim .gantt .track b{transform:none;transition:none}.card:hover,.ctrl .mi:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .in>*{animation:none}.anim .rv{opacity:1;transform:none;transition:none}.anim .circuit::before,.anim .gantt .track i,.anim .gantt .track b{transform:none;transition:none}.card:hover,.ctrl .mi:hover{transform:none}}
 
 /* preguntas */
 .faq{display:grid;gap:12px;max-width:860px}
@@ -711,7 +710,6 @@ footer .fi{display:grid;gap:4px}
   if (y) y.textContent = new Date().getFullYear();
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) document.querySelectorAll('svg.scene').forEach(v => v.pauseAnimations && v.pauseAnimations());
   const hd = document.querySelector('header');
   const onScroll = () => hd.classList.toggle('sc', scrollY > 8);
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
